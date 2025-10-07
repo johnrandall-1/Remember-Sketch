@@ -1,0 +1,48 @@
+positions = []
+drawings = []
+
+function setup() {
+  createCanvas(1000, 1000);
+  noStroke()
+  fill("black")
+}
+
+function draw() {
+  circle(mouseX, mouseY, 20);
+
+}
+
+function mouseMoved() {
+  positions.push( {x:mouseX,y:mouseY} )
+  redraw
+}
+
+function keyPressed(){
+  if (key === ' ' ) {
+    background(200)
+  drawings.push(positions )
+    positions = []
+    redraw()
+}
+
+if (key === 'l') {
+  console.log(positions)
+  
+}
+if (key === 'c') {
+  saveJSON(positions)
+}
+if (key === 'p') {
+  for (let p of positions){
+    circle(p.x,p.y,20)
+  }
+  redraw()
+}
+//if(keyIsDown(UP_ARROW)){
+//  drawingToDraw++
+//}
+//  if(keyIsDown(DOWN_ARROW)){
+//    drawingToDraw--
+//  }
+//  redraw()
+}
