@@ -46,3 +46,19 @@ if (key === 'p') {
 //  }
 //  redraw()
 }
+
+let myObject
+
+async function setup() {
+  createCanvas(400, 400);
+  
+  myObject = await loadJSON('drawingData.json') 
+}
+
+function draw() {
+  background(220);
+
+  for( let p of myObject.points ) {
+    circle(p.x, p.y, 20)
+  }
+}
